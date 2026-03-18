@@ -65,18 +65,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 30px 0;
-    padding-left: 50px;
-    margin-right: 50px;
-
+    padding: 20px 5%; /* Using % instead of fixed px for flexibility */
     position: sticky;
     top: 0;
-
-    background: rgba(30, 33, 38, 0.9);
+    background: rgba(30, 33, 38, 0.95);
     backdrop-filter: blur(10px);
     z-index: 1000;
-
-    border-bottom: 1px solid #333; /* clean line */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logo-box {
@@ -89,18 +84,7 @@ body {
 }
 
 .nav-bar::before {
-    content: "";
-    position: absolute;
-
-    left: 0;
-    top: 40%;
-    transform: translateY(-50%);
-
-    width: 100vw;   /* full screen width */
-    height: 1px;
-
-    background: #333;
-    z-index: 0;
+    display: none; 
 }
 
 .logo-aura {
@@ -115,21 +99,19 @@ body {
     letter-spacing: 3px;
 }
 
-.nav-links{
-    display:flex;
-    align-items:center;
-    list-style:none;
-    gap:35px;
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
 }
 
 .nav-links li a {
     text-decoration: none;
     color: var(--gray);
-    margin-left: 30px;
-    font-size: 0.99rem; /* Better readability */
-    font-weight: 500;
+    font-size: 0.95rem;
     transition: 0.3s;
-    
+    white-space: nowrap; /* Prevents text from breaking into two lines */
 }
 
 .nav-links li a span {
@@ -1010,4 +992,121 @@ filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
 to{
 filter: drop-shadow(0 0 12px rgba(199,120,221,0.7));
 }
+}
+
+/* ================= RESPONSIVE SYSTEM ================= */
+
+/* Tablet & Mobile (Below 950px) */
+@media (max-width: 950px) {
+    .container {
+        padding: 0 5%;
+    }
+
+    /* Stack Hero Section */
+    .hero-wrapper {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .hero-left {
+        margin-left: 0;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .glitch-text {
+        font-size: 2.2rem;
+    }
+
+    .hero-action {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* About Me Stack */
+    .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .about-left {
+        margin-left: 0;
+    }
+
+    /* Footer Grid Stack */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-resume {
+        justify-content: center;
+    }
+}
+
+/* Small Phones (Below 600px) */
+@media (max-width: 600px) {
+    /* Navbar fix */
+    .nav-bar {
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 15px;
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .nav-links li a {
+        margin-left: 0;
+        font-size: 0.8rem;
+    }
+
+    .nav-bar::before {
+        display: none; /* Remove the background line on small screens */
+    }
+
+    /* Hero adjustments */
+    .glitch-text {
+        font-size: 1.8rem;
+    }
+
+    .dev-tag {
+        font-size: 0.8rem;
+        animation: typing 3s steps(25, end) forwards; /* Reduced steps for shorter lines */
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; } /* Responsive width */
+    }
+
+    .aura-frame {
+        width: 240px;
+        height: 280px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+        grid-template-columns: 1fr; /* Force single column */
+    }
+
+    .p-header {
+        font-size: 0.7rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row instead of 1 */
+    }
 }
